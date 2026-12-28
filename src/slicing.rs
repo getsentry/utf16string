@@ -52,7 +52,7 @@ where
     /// # Safety
     ///
     /// You must guarantee the resulting slice is valid UTF-16LE, otherwise you will get
-    /// undefined behavour.
+    /// undefined behaviour.
     unsafe fn get_unchecked_mut(self, slice: &mut T) -> &mut Self::Output;
 
     /// Returns a shared reference to the output at this location, panicking if out of bounds.
@@ -62,7 +62,7 @@ where
     fn index_mut(self, slice: &mut T) -> &mut Self::Output;
 }
 
-/// Implments substring slicing with syntax `&self[..]` or `&mut self[..]`.
+/// Implements substring slicing with syntax `&self[..]` or `&mut self[..]`.
 ///
 /// Unlike other implementations this can never panic.
 impl<E> SliceIndex<WStr<E>> for RangeFull
