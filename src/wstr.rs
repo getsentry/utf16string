@@ -128,7 +128,7 @@ where
     /// # Safety
     ///
     /// You must guarantee that the buffer passed in is encoded correctly otherwise you will
-    /// get undefined behaviour.  Be aware of the byte-level endianess.
+    /// get undefined behaviour.  Be aware of the byte-level endianness.
     pub unsafe fn from_utf16_unchecked(raw: &[u8]) -> &Self {
         &*(raw as *const [u8] as *const Self)
     }

@@ -12,7 +12,7 @@ exposed are:
 - `&WStr<ByteOrder>`
 - `WString<ByteOrder>`
 
-These types aim to behave very similar to the standard libarary `&str`
+These types aim to behave very similar to the standard library `&str`
 and `String` types.  While many APIs are already covered, feel free to
 contribute more methods.
 

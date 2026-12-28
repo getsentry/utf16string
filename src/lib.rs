@@ -9,12 +9,12 @@
 //! Thus [`WString`] is a type which owns the bytes containing the string.  Just like
 //! [`String`] and the underlying [`Vec`] it is built on, it distinguishes length
 //! ([`WString::len`]) and capacity ([`String::capacity`]).  Here length is the number of
-//! bytes used while capacity is the number of bytes the string can grow withouth
+//! bytes used while capacity is the number of bytes the string can grow without
 //! reallocating.
 //!
 //! The [`WStr`] type does not own any bytes, it can only point to a slice of bytes
 //! containing valid UTF-16.  As such you will only ever use it as a reference like `&WStr`,
-//! just you you only use [`str`] as `&str`.
+//! just as you only use [`str`] as `&str`.
 //!
 //! The [`WString`] type implements `Deref<Target = WStr<ByteOrder>`
 //!
@@ -29,7 +29,7 @@
 //! For this crate this means the types need to be aware of the byte order, which is done
 //! using the [`byteorder::ByteOrder`] trait as a generic parameter to the types:
 //! `WString<ByteOrder>` and `WStr<ByteOrder>` commonly written as `WString<E>` and
-//! `WStr<E>` where `E` stands for "endianess".
+//! `WStr<E>` where `E` stands for "endianness".
 //!
 //! This crate exports [`BigEndian`], [`BE`], [`LittleEndian`] and [`LE`] in case you need
 //! to denote the type:
@@ -138,7 +138,7 @@ pub struct WString<E: 'static + ByteOrder> {
 /// A UTF-16 [`str`]-like type with little- or big-endian byte order.
 ///
 /// This mostly behaves like [`str`] does for UTF-8 encoded bytes slices, but works with
-/// UTF-16 encoded byte slices.  The endianess is determined by the type parameter.
+/// UTF-16 encoded byte slices.  The endianness is determined by the type parameter.
 ///
 /// # Examples
 ///
@@ -175,7 +175,7 @@ pub struct WStrChars<'a, E: 'static + ByteOrder> {
     _endian: PhantomData<&'static E>,
 }
 
-/// Iterator yielding `(index, char)` tuples from a UTF-16 little-endian encoded byte slice.
+/// Iterator yielding `(index, char)` tuples from a UTF-16 encoded byte slice.
 ///
 /// The slice must contain valid UTF-16, otherwise this may panic or cause undefined
 /// behaviour.

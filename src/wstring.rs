@@ -277,7 +277,7 @@ where
     /// Inserts a string slice into this string at the given byte position.
     ///
     /// This is an `O(n)` operation as it requires copying every element in the buffer.  The
-    /// string slice must have the same endianess.
+    /// string slice must have the same endianness.
     ///
     /// # Panics
     ///
